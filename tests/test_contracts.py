@@ -163,6 +163,32 @@ def test_remote_section_keeps_watermark_when_core_observer_rejects() -> None:
     assert database_settings(config).host == "local"
 
 
+def test_remote_section_rejects_reentrant_observer_updates() -> None:
+    """An observer cannot recursively apply a newer revision during an active commit."""
+
+    config = configured_core_section()
+    section = RemoteConfigSection(config, "database", DatabaseSettings)
+    nested = RemoteConfigSnapshot(
+        version=2,
+        payload=b'{"host":"nested.internal","password":"rotated"}',
+    )
+
+    def apply_nested(_change: ConfigChange) -> None:
+        section.apply(nested)
+
+    config.subscribe(apply_nested)
+    with pytest.raises(RemoteConfigurationError, match="already applying"):
+        section.apply(
+            RemoteConfigSnapshot(
+                version=1,
+                payload=b'{"host":"outer.internal","password":"rotated"}',
+            )
+        )
+
+    assert section.last_version == 0
+    assert database_settings(config).host == "local"
+
+
 def test_remote_section_serializes_concurrent_revisions() -> None:
     config = configured_core_section()
     section = RemoteConfigSection(config, "database", DatabaseSettings)

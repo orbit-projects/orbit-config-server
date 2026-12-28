@@ -204,6 +204,7 @@ class RemoteConfigSection:
         self._section_name = section_name
         self._model_type = model_type
         self._last_version = last_version
+        self._applying = False
         self._lock = RLock()
 
     @property
@@ -222,10 +223,16 @@ class RemoteConfigSection:
         if not isinstance(snapshot, RemoteConfigSnapshot):
             raise TypeError("Remote configuration updates require a RemoteConfigSnapshot.")
         with self._lock:
+            if self._applying:
+                raise RemoteConfigurationError("Remote configuration update is already applying.")
             if snapshot.version <= self._last_version:
                 return False
             settings = snapshot.validate_as(self._model_type)
-            self._config.reload_section(self._section_name, settings)
+            self._applying = True
+            try:
+                self._config.reload_section(self._section_name, settings)
+            finally:
+                self._applying = False
             self._last_version = snapshot.version
             return True
 
