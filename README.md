@@ -63,9 +63,9 @@ The current contract accepts at most 1 MiB of UTF-8 JSON per snapshot, rejects d
 keys, non-finite numbers, invalid keys, and structures beyond 64 levels or 100,000 values. Core's
 registered Pydantic model remains the final application schema and Core's `Config.reload_section()`
 provides the local atomic commit and observer veto. `RemoteConfigSection` serializes concurrent
-updates and ignores repeated or stale versions; its watermark is process-local unless the adapter
-persists and restores it through `last_version`. A rejected Core observer leaves both the section
-and watermark unchanged. Adapters must define durable cursor persistence, retry/backoff, access
+updates, rejects reentrant observer updates, and ignores repeated or stale versions; its watermark
+is process-local unless the adapter persists and restores it through `last_version`. A rejected
+Core observer leaves both the section and watermark unchanged. Adapters must define durable cursor persistence, retry/backoff, access
 control, transport timeouts, and lifecycle integration; this package does not silently choose those
 policies.
 
