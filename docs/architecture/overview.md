@@ -20,7 +20,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Representative implementation files:
 
 - `src/orbit_config_server/__init__.py`
 - `src/orbit_config_server/contracts.py`

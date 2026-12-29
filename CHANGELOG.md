@@ -4,8 +4,9 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
-- Document local workspace installation because Core and the configuration contract are not
-  available on public PyPI.
+### Documentation
+
+- Document dependency prerequisites for Core and configuration contracts without checkout-specific paths or registry availability claims.
 - Reject reentrant section updates initiated from a Core configuration observer.
 - Define complete, versioned remote configuration snapshots and provider contracts for fetch,
   ordered watch updates, and asynchronous resource cleanup.
