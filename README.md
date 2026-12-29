@@ -7,11 +7,7 @@ transport, credential provider, polling loop, or vendor SDK.
 
 ## Install
 
-From the Orbit workspace root, install Core and the configuration contract:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-config-server
-```
+Install this package and Orbit Core from the package sources configured for your application.
 
 ## Validate a provider snapshot
 
