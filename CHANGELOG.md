@@ -6,6 +6,7 @@ Notable user-facing changes are recorded here.
 
 ### Documentation
 
+- Remove source-file and dependency inventories from the public architecture and development guides.
 - Document dependency prerequisites for Core and configuration contracts without checkout-specific paths or registry availability claims.
 - Reject reentrant section updates initiated from a Core configuration observer.
 - Define complete, versioned remote configuration snapshots and provider contracts for fetch,

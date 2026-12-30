@@ -1,6 +1,7 @@
 # Orbit Config Server: development
 
-This package declares support for `>=3.11,<3.15` in `pyproject.toml`. That declaration is distinct from evidence that hosted CI ran.
+The package targets CPython 3.11 through 3.14. That declared range is distinct from evidence that
+hosted CI ran.
 
 Use the checks for each language manifest present in this repository:
 
