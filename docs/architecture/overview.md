@@ -7,26 +7,6 @@ configuration snapshots. It is the capability layer between Orbit Core's typed c
 sections and optional server/provider adapters. It does not include a server, network client,
 transport, credential provider, polling loop, or vendor SDK.
 
-## Declared dependencies
-
-The following dependency declarations come from the checked-in manifests. Optional groups and development dependencies are called out separately.
-
-### `pyproject.toml`
-- `orbit-core>=0.1.0a1,<0.2`
-- `pydantic>=2.8,<3`
-- Optional `dev` group: `pytest>=8,<10`, `pytest-asyncio>=0.24,<2`, `ruff>=0.8,<1`, `mypy>=1.13,<2`.
-
-Declared dependencies do not mean that optional providers or services are bundled with this package.
-
-## Implementation layout
-
-Representative implementation files:
-
-- `src/orbit_config_server/__init__.py`
-- `src/orbit_config_server/contracts.py`
-
-## Public contract and scope
-
 ## Validate a provider snapshot
 
 The application declares the settings model. An adapter fetches a complete JSON-object snapshot;
